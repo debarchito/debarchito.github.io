@@ -19,8 +19,8 @@
       perSystem =
         { pkgs, ... }:
         {
-          devShells.default = pkgs.mkShellNoCC {
-            name = "website-dev";
+          devShells.default = pkgs.mkShell {
+            name = "debarchito.github.io-dev";
             packages = [
               pkgs.ltex-ls-plus
               pkgs.markdown-oxide
