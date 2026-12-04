@@ -58,6 +58,7 @@ jobs:
       - name: Ensure Quartz builds, check bundle info
         run: npx quartz build --bundleInfo -d docs
 
+<<<<<<< HEAD
   publish-tag:
     if: ${{ github.repository == 'jackyzha0/quartz' && github.ref == 'refs/heads/v5' }}
     runs-on: ubuntu-latest
@@ -81,3 +82,11 @@ jobs:
           version: ${{ env.PACKAGE_VERSION }}
           git_commit_sha: ${{ github.sha }}
           git_tag_prefix: "v"
+=======
+      - name: Check for a changeset
+        if: ${{ github.event_name == 'pull_request' && matrix.os == 'ubuntu-latest' }}
+        # Non-blocking: docs-only or internal changes don't need one.
+        run: |
+          npx changeset status --since=origin/v5 >/dev/null 2>&1 \
+            || echo "::warning::No changeset in this PR. If it changes how Quartz behaves, run 'npx changeset' (see .changeset/README.md)."
+>>>>>>> 9d7f740dee199784159d1bc26a7095cd2ad41600
